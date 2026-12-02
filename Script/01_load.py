@@ -24,7 +24,7 @@ print("Processing data...")
 df = df_conc.copy()
 
 # Create rural dummy (1 if tam_loc == 4, which means < 2,500 inhabitants)
-df["rural"] = (df["tam_loc"] == 4).astype(int)
+df["rural"] = (df["tam_loc"] == "Localidades con menos de 2 500 habitantes").astype(int)
 
 # Calculate Food Share 
 df['food_share'] = df['alimentos'] / df['gasto_mon']
@@ -42,7 +42,8 @@ df['log_income_pc_rural'] = df['log_income_pc'] * df['rural']
 df_analysis = df.dropna(subset=['food_share', 'log_income_pc', 'edad_jefe', 'sexo_jefe']).copy()
 
 # Create dummy for female head of household (1 = Female, 0 = Male)
-df_analysis['female_head'] = (df_analysis['sexo_jefe'] == 2).astype(int)
+df_analysis['female_head'] = (df_analysis['sexo_jefe'] == "Mujer").astype(int)
+df_analysis['female_head'] = df_analysis['female_head'].fillna(0).astype(int)
 
 # Scale the weights (prevent memory issues in statsmodels)
 df_analysis['factor_scaled'] = df_analysis['factor'] / df_analysis['factor'].mean()
